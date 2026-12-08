@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X Perfumery — Get the app</title>
+<meta name="description" content="Download the X Perfumery app for Android, or open it on iPhone. Niche fragrances by Experimental Perfumery.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="X Perfumery — Get the app">
+<meta property="og:description" content="Expect the unexpected. Shop Shinigami, Bloodsucker and more.">
+<meta property="og:image" content="assets/shinigami.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/Icon-192.png">
+<style>
+  @font-face { font-family: Cormorant; src: url(assets/CormorantGaramond.ttf); font-display: swap; }
+  @font-face { font-family: Cormorant; font-style: italic; src: url(assets/CormorantGaramond-Italic.ttf); font-display: swap; }
+  @font-face { font-family: Jost; src: url(assets/Jost.ttf); font-display: swap; }
+  :root { --black: #0A0A0A; --white: #F3EFE8; --grey: #9A958E; --line: rgba(243,239,232,.16); --red: #8E1B1B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--black); color: var(--white); font: 400 16px/1.6 Jost, system-ui, sans-serif; letter-spacing: .01em; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .caps { font-size: 11px; letter-spacing: .32em; text-transform: uppercase; }
+  .serif { font-family: Cormorant, Georgia, serif; font-weight: 400; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  header img { height: 22px; width: auto; display: block; }
+  header a.caps { text-decoration: none; color: var(--grey); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 72px 0 64px; }
+  .mark { width: 76px; height: 76px; display: block; margin-bottom: 28px; }
+  h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02; letter-spacing: .02em; }
+  h1 em { font-style: italic; color: var(--grey); }
+  .lead { margin: 22px 0 34px; max-width: 30em; color: #CFC9C0; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border: 1px solid var(--white); text-decoration: none;
+         font-size: 12px; letter-spacing: .26em; text-transform: uppercase; transition: background .2s, color .2s; min-height: 52px; }
+  .btn.solid { background: var(--white); color: var(--black); }
+  .btn:hover, .btn:focus-visible { background: var(--white); color: var(--black); outline: none; }
+  .btn.solid:hover, .btn.solid:focus-visible { background: transparent; color: var(--white); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .small { margin-top: 14px; font-size: 13px; color: var(--grey); }
+  .small a { color: var(--white); }
+
+  .bottles { position: relative; aspect-ratio: 4 / 5; }
+  .bottles img { position: absolute; width: 64%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  .bottles img:first-child { left: 0; top: 0; z-index: 2; }
+  .bottles img:last-child { right: 0; bottom: 0; }
+
+  .steps { border-top: 1px solid var(--line); padding: 64px 0; }
+  .steps h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; margin: 10px 0 8px; }
+  .steps .sub { color: var(--grey); margin-bottom: 34px; max-width: 36em; }
+  .tabs { display: inline-flex; border: 1px solid var(--line); margin-bottom: 34px; }
+  .tabs button { all: unset; cursor: pointer; padding: 12px 22px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--grey); }
+  .tabs button[aria-selected="true"] { background: var(--white); color: var(--black); }
+  .tabs button:focus-visible { outline: 1px solid var(--white); outline-offset: 2px; }
+  ol { list-style: none; counter-reset: s; display: grid; gap: 0; }
+  ol li { counter-increment: s; display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  ol li::before { content: counter(s, decimal-leading-zero); font-family: Cormorant, Georgia, serif; font-size: 30px; line-height: 1; color: var(--grey); }
+  ol li b { display: block; font-weight: 500; letter-spacing: .02em; margin-bottom: 4px; }
+  ol li span { color: #CFC9C0; }
+  .say { display: inline-block; padding: 1px 8px; margin: 2px 0; border: 1px solid var(--line); font-size: 14px; color: var(--white); white-space: nowrap; }
+  .note { margin-top: 26px; padding: 20px 22px; border: 1px solid var(--line); color: #CFC9C0; font-size: 15px; }
+  .note b { color: var(--white); font-weight: 500; }
+  [hidden] { display: none !important; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; color: var(--grey); font-size: 13px; }
+  footer .tag { font-family: Cormorant, Georgia, serif; font-size: 20px; letter-spacing: .18em; color: var(--white); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 44px 0 48px; }
+    .bottles { max-width: 420px; width: 100%; margin: 0 auto; }
+    .btn { flex: 1 1 100%; justify-content: center; }
+    ol li { grid-template-columns: 48px 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bottles img { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .bottles img:last-child { animation-delay: .15s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/wordmark.png" alt="Experimental Perfumery">
+    <a class="caps" href="https://zscentsmy.com/">Website</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <img class="mark" src="assets/x_mark.png" alt="">
+      <p class="caps" style="color:var(--grey)">The X Perfumery app</p>
+      <h1 class="serif">Expect the <em>unexpected.</em></h1>
+      <p class="lead">Shop Shinigami, Bloodsucker and every new release first. Watch the films, follow your order, and keep your favourites in one place.</p>
+      <div class="ctas">
+        <a class="btn solid" id="android" href="https://github.com/mohdzzarul-max/xperfumery/releases/latest/download/XPerfumery.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.22A11.4 11.4 0 0 0 12 8.18c-1.79 0-3.47.4-4.91 1.06L5.22 6.02a.38.38 0 0 0-.66.38L6.4 9.48C3.3 11.15 1.2 14.27 1 17.9h22c-.2-3.63-2.3-6.75-5.4-8.42zM7 15.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Download for Android
+        </a>
+        <a class="btn" id="iphone" href="shop/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.61 2.79-.41 6.91 1.15 9.17.77 1.1 1.68 2.34 2.87 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.41-.93-2.44-3.69zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          Open on iPhone
+        </a>
+      </div>
+      <p class="small">Android 7 or newer · about 36 MB · Older Android phone? <a href="https://github.com/mohdzzarul-max/xperfumery/releases/latest/download/XPerfumery-older-phones.apk">Use this version</a>.<br>
+        Google Play and the App Store are coming soon.</p>
+    </div>
+    <div class="bottles" aria-hidden="true">
+      <img src="assets/shinigami.jpg" alt="">
+      <img src="assets/bloodsucker.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="steps" id="how">
+    <p class="caps" style="color:var(--grey)">How to install</p>
+    <h2 class="serif">Ready in two minutes</h2>
+    <p class="sub">Until we are on Google Play and the App Store, install the app straight from this page. Choose your phone:</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-android" aria-controls="p-android" aria-selected="true">Android</button>
+      <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="false">iPhone</button>
+    </div>
+
+    <div role="tabpanel" id="p-android" aria-labelledby="t-android">
+      <ol>
+        <li><div><b>Download the app</b><span>Tap <span class="say">Download for Android</span> above. If Chrome says the file might be harmful, tap <span class="say">Download anyway</span>. This message appears for every app that is not from Google Play.</span></div></li>
+        <li><div><b>Open the file</b><span>When the download finishes, tap <span class="say">Open</span>, or find <span class="say">XPerfumery.apk</span> in your <span class="say">Files</span> app under Downloads.</span></div></li>
+        <li><div><b>Allow your browser to install it, once</b><span>Android asks for permission the first time. Tap <span class="say">Settings</span>, switch on <span class="say">Allow from this source</span>, then press back. On Samsung the switch is called <span class="say">Allow permission</span>. You can switch it off again after installing.</span></div></li>
+        <li><div><b>Install</b><span>Tap <span class="say">Install</span>. If Google Play Protect asks to scan the app, tap <span class="say">Scan app</span> and wait. If it says the app is unknown, tap <span class="say">More details</span> then <span class="say">Install anyway</span>.</span></div></li>
+        <li><div><b>Open X Perfumery</b><span>Tap <span class="say">Open</span>, or find the black X icon on your home screen. Sign up with your email to shop and track orders.</span></div></li>
+      </ol>
+      <div class="note"><b>What the app can access:</b> the internet only. It does not ask for your contacts, photos, camera, microphone, location or messages. If any app claiming to be X Perfumery asks for these, do not install it: download only from this page.</div>
+      <div class="note"><b>Updating:</b> download again from this page and tap Install. Your account and orders stay as they are.</div>
+    </div>
+
+    <div role="tabpanel" id="p-iphone" aria-labelledby="t-iphone" hidden>
+      <ol>
+        <li><div><b>Open in Safari</b><span>On your iPhone, open this page in <span class="say">Safari</span> and tap <span class="say">Open on iPhone</span>. The full shop opens in the browser: products, films, bag, checkout and your account.</span></div></li>
+        <li><div><b>Add it to your home screen</b><span>Tap the <span class="say">Share</span> button (the square with an arrow), scroll down and tap <span class="say">Add to Home Screen</span>, then <span class="say">Add</span>.</span></div></li>
+        <li><div><b>Open it like an app</b><span>The black X icon is now on your home screen. It opens full screen, without the Safari bars.</span></div></li>
+      </ol>
+      <div class="note"><b>Nothing to install, no permissions needed.</b> The iPhone version runs in Safari, so the App Store is not needed. Sign in with the same account on any phone or computer.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="tag">EXPECT THE UNEXPECTED!</span>
+    <span>© 2026 Experimental Perfumery · <a href="https://zscentsmy.com/">zscentsmy.com</a> · <a href="shop/">Shop in your browser</a></span>
+  </footer>
+</div>
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function pick(name) {
+    tabs.forEach(t => {
+      const on = t.id === 't-' + name;
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => pick(t.id.slice(2))));
+  tabs.forEach((t, i) => t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); pick(n.id.slice(2));
+  }));
+  // Show the right steps first, and lead with the right button.
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) {
+    pick('iphone');
+    const a = document.getElementById('android'), i = document.getElementById('iphone');
+    a.classList.remove('solid'); i.classList.add('solid'); i.parentNode.insertBefore(i, a);
+  }
+</script>
+</body>
+</html>
