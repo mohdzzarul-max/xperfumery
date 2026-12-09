@@ -105,6 +105,7 @@
         </a>
       </div>
       <p class="small">Android 7 or newer · about 36 MB · Older Android phone? <a href="https://github.com/mohdzzarul-max/xperfumery/releases/latest/download/XPerfumery-older-phones.apk">Use this version</a>.<br>
+        Huawei phone? <a id="huawei-link" href="https://github.com/mohdzzarul-max/xperfumery/releases/latest/download/XPerfumery-Huawei.apk">Download the Huawei version</a>.<br>
         Google Play and the App Store are coming soon.</p>
     </div>
     <div class="bottles" aria-hidden="true">
@@ -120,6 +121,7 @@
 
     <div class="tabs" role="tablist">
       <button role="tab" id="t-android" aria-controls="p-android" aria-selected="true">Android</button>
+      <button role="tab" id="t-huawei" aria-controls="p-huawei" aria-selected="false">Huawei</button>
       <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="false">iPhone</button>
     </div>
 
@@ -133,6 +135,17 @@
       </ol>
       <div class="note"><b>What the app can access:</b> the internet only. It does not ask for your contacts, photos, camera, microphone, location or messages. If any app claiming to be X Perfumery asks for these, do not install it: download only from this page.</div>
       <div class="note"><b>Updating:</b> download again from this page and tap Install. Your account and orders stay as they are.</div>
+    </div>
+
+    <div role="tabpanel" id="p-huawei" aria-labelledby="t-huawei" hidden>
+      <ol>
+        <li><div><b>Download the Huawei version</b><span>Tap <a class="say" href="https://github.com/mohdzzarul-max/xperfumery/releases/latest/download/XPerfumery-Huawei.apk">Download for Huawei</a>. It is made for Huawei phones and fixes the app closing by itself at start. If the browser warns about the file, tap <span class="say">Download anyway</span> or <span class="say">OK</span>.</span></div></li>
+        <li><div><b>Open the file</b><span>Open <span class="say">Files</span>, go to <span class="say">Downloads</span> and tap <span class="say">XPerfumery-Huawei.apk</span>.</span></div></li>
+        <li><div><b>Allow the install</b><span>If Huawei asks, allow installing apps from this source. If <span class="say">Pure mode</span> blocks it, tap <span class="say">Continue installation</span> or <span class="say">Install anyway</span>. You can also turn Pure mode off in <span class="say">Settings</span>, <span class="say">System &amp; updates</span>, <span class="say">Pure mode</span>.</span></div></li>
+        <li><div><b>Install over the old one</b><span>Tap <span class="say">Install</span> or <span class="say">Update</span>. If the old version keeps closing, you can uninstall it first: your account and orders stay safe.</span></div></li>
+        <li><div><b>Open X Perfumery</b><span>Find the black X icon on your home screen and sign in.</span></div></li>
+      </ol>
+      <div class="note"><b>Newer Huawei phones with HarmonyOS NEXT (HarmonyOS 5)</b> cannot install Android apps at all. On those phones, <a href="shop/">open the shop in the browser</a> and add it to the home screen from the browser menu.</div>
     </div>
 
     <div role="tabpanel" id="p-iphone" aria-labelledby="t-iphone" hidden>
@@ -167,7 +180,12 @@
   }));
   // Show the right steps first, and lead with the right button.
   const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) {
+  if (/HUAWEI|HarmonyOS|HMSCore/i.test(ua)) {
+    pick('huawei');
+    const a = document.getElementById('android');
+    a.href = document.getElementById('huawei-link').href;
+    a.lastChild.textContent = ' Download for Huawei ';
+  } else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) {
     pick('iphone');
     const a = document.getElementById('android'), i = document.getElementById('iphone');
     a.classList.remove('solid'); i.classList.add('solid'); i.parentNode.insertBefore(i, a);
